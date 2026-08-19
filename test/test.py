@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: © 2024 Tiny Tapeout
+# SPDX-FileCopyrightText: © 2026 Jorge Gutierrez
 # SPDX-License-Identifier: Apache-2.0
 
 import cocotb
@@ -13,22 +13,6 @@ CTRL_WRITE_MEM = 1 << 3
 CTRL_READ_MEM = 1 << 4
 CTRL_START_CPU = 1 << 5
 CTRL_STOP_CPU = 1 << 6
-
-OP_HALT = 0x0
-OP_LOAD = 0x1
-OP_STORE = 0x2
-OP_ADD = 0x3
-OP_SUB = 0x4
-OP_AND = 0x5
-OP_OR = 0x6
-OP_XOR = 0x7
-OP_XNOR = 0x8
-OP_JUMP = 0x9
-OP_JZ = 0xA
-OP_OUT = 0xB
-OP_CONTROL = 0xC
-OP_SPECIAL = 0xD
-
 
 def cpu_run(dut):
     return (int(dut.uio_out.value) >> 7) & 0x1
@@ -268,7 +252,7 @@ async def test_increment_and_conditional_skip(dut):
 
 @cocotb.test()
 async def test_special_rotate_and_clear(dut):
-    dut._log.info("Verificando NOT, rotación derecha, rotación izquierda y CLEAR")
+    dut._log.info("Verificando rotación derecha, rotación izquierda y CLEAR")
     program = {
         0x00: 0x1A,
         0x01: 0xD2,

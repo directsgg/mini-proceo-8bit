@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Jorge Gutierrez
+ * Copyright (c) 2026 Jorge Gutierrez
  * SPDX-License-Identifier: Apache-2.0
  */
 
