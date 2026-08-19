@@ -15,15 +15,15 @@ registers, a 16-byte memory, input/output register and a five-step fetch/execute
 instruction set provides memory, arithmetic, logic, control-flow, input/output,
 and accumulator-control operations.
 
-The processor is controlled through `ui_in` and `uio_in`. Results are available
-on `uo_out`, while `uio_out[7]` indicates whether the processor is running.
+The processor is controlled through `rio_in` and bidirectional `uio_in` pins. Results are available
+on `rio_out`, while `uio_out[7]` indicates whether the processor is running.
 
 ## How to test
 
-Press reset first. To load each memory word, write its address on `ui_in`,
+Press reset first. To load each memory word, write its address on `rio_in`,
 pulse `write_ar` on `uio_in[1]`, pulse `clear_rio` on `uio_in[0]`, write the
-instruction or data value on `ui_in`, and pulse `write_mem` on `uio_in[3]`.
-The current value of `RIO` can be observed on `uo_out` during this process.
+instruction or data value on `rio_in`, and pulse `write_mem` on `uio_in[3]`.
+The current value of `RIO` can be observed on `rio_out` during this process.
 Repeat this sequence for the following minimal program:
 
 ```text
@@ -35,11 +35,11 @@ Repeat this sequence for the following minimal program:
 0x0B: 0x03
 ```
 
-For example, to store `0x3B` at address `0x01`, write `0x01` to `ui_in`, pulse
-`write_ar`, clear `RIO`, write `0x3B` to `ui_in`, and pulse `write_mem`. After
+For example, to store `0x3B` at address `0x01`, write `0x01` to `rio_in`, pulse
+`write_ar`, clear `RIO`, write `0x3B` to `rio_in`, and pulse `write_mem`. After
 loading all words, press reset again and pulse `start_cpu` on `uio_in[5]` to
 run the program. The expected result is `0x05 + 0x03 = 0x08`, visible on
-`uo_out`; `uio_out[7]` indicates execution and becomes inactive after `HALT`.
+`rio_out`; `run_cpu` on `uio_out[7]` indicates execution and becomes inactive after `HALT`.
 
 ## External hardware
 
